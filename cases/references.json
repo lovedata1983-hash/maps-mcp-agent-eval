@@ -1,0 +1,119 @@
+{
+  "built": "2026-12-13",
+  "source": "OpenStreetMap via Nominatim (places) and the OSRM demo server (road distances). Data (c) OpenStreetMap contributors, ODbL 1.0.",
+  "places": {
+    "la_city_hall": {
+      "query": "Los Angeles City Hall",
+      "lat": 34.053696,
+      "lon": -118.242921,
+      "osm": "relation/6333145",
+      "name": "Los Angeles City Hall, 200, North Spring Street, Civic Center, Downtown, Los Angeles, Los Angeles County, California, 90012, United States"
+    },
+    "union_station": {
+      "query": "Union Station, Los Angeles",
+      "lat": 34.056058,
+      "lon": -118.235896,
+      "osm": "relation/1483140",
+      "name": "Union Station, 800, North Alameda Street, New Chinatown, Civic Center, Chinatown, Los Angeles, Los Angeles County, California, 90012, United States"
+    },
+    "griffith_observatory": {
+      "query": "Griffith Observatory",
+      "lat": 34.118219,
+      "lon": -118.300293,
+      "osm": "way/422130705",
+      "name": "Griffith Observatory, 2800, East Observatory Road, Los Feliz Neighborhood Council District, Los Angeles, Los Angeles County, California, 90027, United States"
+    },
+    "santa_monica_pier": {
+      "query": "Santa Monica Pier",
+      "lat": 34.008896,
+      "lon": -118.4974,
+      "osm": "way/22728853",
+      "name": "Santa Monica Pier, SM Pier Walkway East, Downtown Santa Monica, Santa Monica, Los Angeles County, California, 90401, United States"
+    },
+    "crypto_arena": {
+      "query": "Crypto.com Arena",
+      "lat": 34.042998,
+      "lon": -118.267135,
+      "osm": "way/428021739",
+      "name": "Crypto.com Arena, 1111, South Figueroa Street, South Park, Downtown, Los Angeles, Los Angeles County, California, 90015, United States"
+    },
+    "pasadena_city_hall": {
+      "query": "Pasadena City Hall",
+      "lat": 34.147672,
+      "lon": -118.143869,
+      "osm": "way/37741479",
+      "name": "Pasadena City Hall, 100, North Garfield Avenue, Old Pasadena, Pasadena Council District 3, Pasadena, Los Angeles County, California, 91101, United States"
+    },
+    "long_beach_city_hall": {
+      "query": "Long Beach City Hall",
+      "lat": 33.768235,
+      "lon": -118.197465,
+      "osm": "node/9499199603",
+      "name": "Long Beach City Hall, 411, West Ocean Boulevard, Long Beach, Los Angeles County, California, 90802, United States"
+    },
+    "dodger_stadium": {
+      "query": "Dodger Stadium",
+      "lat": 34.073625,
+      "lon": -118.239845,
+      "osm": "way/1353249584",
+      "name": "Dodger Stadium, 1000, Vin Scully Avenue, Chinatown, Los Angeles, Los Angeles County, California, 90012, United States"
+    },
+    "hollywood_bowl": {
+      "query": "Hollywood Bowl",
+      "lat": 34.112184,
+      "lon": -118.339277,
+      "osm": "way/133701914",
+      "name": "Hollywood Bowl, Odin Path, Whitley Heights Historic District, Hollywood, Los Angeles, Los Angeles County, California, 90068, United States"
+    },
+    "lax": {
+      "query": "Los Angeles International Airport",
+      "lat": 33.942167,
+      "lon": -118.421359,
+      "osm": "way/649268639",
+      "name": "Los Angeles International Airport, 1, World Way, Westchester, Los Angeles, Los Angeles County, California, 90045, United States"
+    }
+  },
+  "routes": {
+    "union_station__santa_monica_pier": {
+      "stops": [
+        "union_station",
+        "santa_monica_pier"
+      ],
+      "exclude": null,
+      "distance_miles": 16.89
+    },
+    "griffith_observatory__crypto_arena": {
+      "stops": [
+        "griffith_observatory",
+        "crypto_arena"
+      ],
+      "exclude": null,
+      "distance_miles": 8.85
+    },
+    "pasadena_city_hall__long_beach_city_hall": {
+      "stops": [
+        "pasadena_city_hall",
+        "long_beach_city_hall"
+      ],
+      "exclude": null,
+      "distance_miles": 28.4
+    },
+    "union_station__crypto_arena__santa_monica_pier": {
+      "stops": [
+        "union_station",
+        "crypto_arena",
+        "santa_monica_pier"
+      ],
+      "exclude": null,
+      "distance_miles": 17.53
+    },
+    "hollywood_bowl__union_station": {
+      "stops": [
+        "hollywood_bowl",
+        "union_station"
+      ],
+      "exclude": null,
+      "distance_miles": 7.6
+    }
+  }
+}

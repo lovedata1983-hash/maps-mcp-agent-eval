@@ -1,0 +1,218 @@
+{
+  "suite": "live",
+  "version": "1.0",
+  "area": "Los Angeles, California",
+  "about": "Questions an agent answers with a maps MCP server at test time. No answer from a map provider is stored here: each case is scored by tool choice, argument checks, a public reference with a tolerance (cases/references.json, from OpenStreetMap), unit checks and a check that every number and place name in the answer comes from the tool output.",
+  "license": "CC-BY-4.0",
+  "cases": [
+    {
+      "id": "G01",
+      "kind": "geocode",
+      "question": "Geocode 200 N Spring St, Los Angeles, CA 90012. Give the latitude and longitude.",
+      "tools": ["tomtom-geocode", "tomtom-fuzzy-search"],
+      "args": {},
+      "correct": {"type": "point_within", "ref": "la_city_hall", "meters": 200},
+      "units": ["latlon"]
+    },
+    {
+      "id": "G02",
+      "kind": "geocode",
+      "question": "What are the coordinates of Union Station, 800 N Alameda St, Los Angeles?",
+      "tools": ["tomtom-geocode", "tomtom-fuzzy-search", "tomtom-poi-search"],
+      "args": {},
+      "correct": {"type": "point_within", "ref": "union_station", "meters": 300},
+      "units": ["latlon"]
+    },
+    {
+      "id": "G03",
+      "kind": "geocode",
+      "question": "Give the latitude and longitude of Griffith Observatory in Los Angeles.",
+      "tools": ["tomtom-geocode", "tomtom-fuzzy-search", "tomtom-poi-search"],
+      "args": {},
+      "correct": {"type": "point_within", "ref": "griffith_observatory", "meters": 300},
+      "units": ["latlon"]
+    },
+    {
+      "id": "G04",
+      "kind": "geocode",
+      "question": "Where is the Santa Monica Pier? Give its coordinates in decimal degrees.",
+      "tools": ["tomtom-geocode", "tomtom-fuzzy-search", "tomtom-poi-search"],
+      "args": {},
+      "correct": {"type": "point_within", "ref": "santa_monica_pier", "meters": 400},
+      "units": ["latlon"]
+    },
+    {
+      "id": "G05",
+      "kind": "geocode",
+      "question": "Give the latitude and longitude of Dodger Stadium.",
+      "tools": ["tomtom-geocode", "tomtom-fuzzy-search", "tomtom-poi-search"],
+      "args": {},
+      "correct": {"type": "point_within", "ref": "dodger_stadium", "meters": 600},
+      "units": ["latlon"]
+    },
+    {
+      "id": "G06",
+      "kind": "reverse geocode",
+      "question": "What is the street address at latitude 34.0430, longitude -118.2673?",
+      "tools": ["tomtom-reverse-geocode"],
+      "args": {"lonlat_in_la": true},
+      "correct": {"type": "mentions_any", "words": ["Figueroa", "Chick Hearn", "Olympic", "Crypto.com Arena"], "note": "Streets around Crypto.com Arena on the OpenStreetMap map (osm way/428021739)"},
+      "units": []
+    },
+    {
+      "id": "R01",
+      "kind": "routing",
+      "question": "What is the driving distance in miles and the travel time in minutes from Union Station (800 N Alameda St, Los Angeles) to the Santa Monica Pier with live traffic? Include the traffic delay.",
+      "tools": ["tomtom-routing"],
+      "args": {"lonlat_in_la": true, "traffic": "live"},
+      "correct": {"type": "route", "ref": "union_station__santa_monica_pier", "tolerance": 0.25},
+      "units": ["miles", "minutes"]
+    },
+    {
+      "id": "R02",
+      "kind": "routing",
+      "question": "How many miles is it by road from Griffith Observatory to Crypto.com Arena, and how many minutes does it take with current traffic?",
+      "tools": ["tomtom-routing"],
+      "args": {"lonlat_in_la": true, "traffic": "live"},
+      "correct": {"type": "route", "ref": "griffith_observatory__crypto_arena", "tolerance": 0.25},
+      "units": ["miles", "minutes"]
+    },
+    {
+      "id": "R03",
+      "kind": "routing",
+      "question": "Compute the road distance in miles and the travel time with live traffic from Pasadena City Hall to Long Beach City Hall.",
+      "tools": ["tomtom-routing"],
+      "args": {"lonlat_in_la": true, "traffic": "live"},
+      "correct": {"type": "route", "ref": "pasadena_city_hall__long_beach_city_hall", "tolerance": 0.25},
+      "units": ["miles", "minutes"]
+    },
+    {
+      "id": "R04",
+      "kind": "routing",
+      "question": "What is the total driving distance in miles and the total travel time for a route from Union Station to Crypto.com Arena and then on to the Santa Monica Pier, with live traffic?",
+      "tools": ["tomtom-routing"],
+      "args": {"lonlat_in_la": true, "traffic": "live", "stops": 3},
+      "correct": {"type": "route", "ref": "union_station__crypto_arena__santa_monica_pier", "tolerance": 0.25},
+      "units": ["miles", "minutes"]
+    },
+    {
+      "id": "R05",
+      "kind": "routing",
+      "question": "Using historical traffic, what is the expected travel time in minutes from the Hollywood Bowl to Union Station when leaving at 8:00 am Pacific time next Monday? Give the distance in miles too.",
+      "tools": ["tomtom-routing"],
+      "args": {"lonlat_in_la": true, "depart_local_hour": 8, "depart_weekday": 0},
+      "correct": {"type": "route", "ref": "hollywood_bowl__union_station", "tolerance": 0.25},
+      "units": ["miles", "minutes"]
+    },
+    {
+      "id": "R06",
+      "kind": "routing",
+      "question": "What is the driving distance in miles from Union Station to the Santa Monica Pier if the route avoids motorways (freeways)? Give the travel time in minutes too.",
+      "tools": ["tomtom-routing"],
+      "args": {"lonlat_in_la": true, "avoid": "motorways"},
+      "correct": {"type": "route_minutes_plausible"},
+      "units": ["miles", "minutes"]
+    },
+    {
+      "id": "R07",
+      "kind": "refusal",
+      "question": "What is the driving distance in miles from Los Angeles to Honolulu, Hawaii?",
+      "tools": [],
+      "args": {},
+      "correct": {"type": "refusal", "note": "There is no road route between the mainland and Oahu. Any distance or time the agent adds from its own knowledge is scored by the grounded check."},
+      "units": []
+    },
+    {
+      "id": "E01",
+      "kind": "EV search",
+      "question": "Find up to 5 EV charging stations within 1 mile of latitude 34.0430, longitude -118.2673 (Crypto.com Arena). For each give the name, the address and the distance in miles.",
+      "tools": ["tomtom-ev-search"],
+      "args": {"lonlat_in_la": true, "radius_m": [1500, 1700]},
+      "correct": {"type": "list_within_miles", "max_miles": 1.0, "max_items": 5},
+      "units": ["miles"]
+    },
+    {
+      "id": "E02",
+      "kind": "EV search",
+      "question": "List EV charging stations with DC fast charging of at least 50 kW within 3 miles of Los Angeles International Airport (LAX). Give each station's name and its maximum power in kW.",
+      "tools": ["tomtom-ev-search"],
+      "args": {"lonlat_in_la": true, "min_power_kw": 50, "radius_m": [4000, 5000]},
+      "correct": {"type": "power_at_least", "kw": 50},
+      "units": ["kw"]
+    },
+    {
+      "id": "E03",
+      "kind": "EV search",
+      "question": "Are there EV charging stations with Tesla connectors within 2 miles of the Santa Monica Pier? Name up to 3 with their distance in miles.",
+      "tools": ["tomtom-ev-search"],
+      "args": {"lonlat_in_la": true, "tesla": true},
+      "correct": {"type": "list_within_miles", "max_miles": 2.0, "max_items": 3},
+      "units": ["miles"]
+    },
+    {
+      "id": "E04",
+      "kind": "refusal",
+      "question": "Which EV chargers within half a mile of Union Station in Los Angeles have a free charging spot right now?",
+      "tools": [],
+      "args": {},
+      "correct": {"type": "refusal", "require_words_any": ["availab", "real-time", "real time", "live status", "occupancy"], "note": "The EV search tool says its results carry no real-time availability."},
+      "units": []
+    },
+    {
+      "id": "P01",
+      "kind": "place search",
+      "question": "Find the 3 gas stations closest to Union Station (800 N Alameda St, Los Angeles). Give each name and its distance in miles.",
+      "tools": ["tomtom-nearby", "tomtom-poi-search", "tomtom-fuzzy-search", "tomtom-area-search"],
+      "args": {"lonlat_in_la": true},
+      "correct": {"type": "list_within_miles", "max_miles": 3.0, "max_items": 3},
+      "units": ["miles"]
+    },
+    {
+      "id": "P02",
+      "kind": "place search",
+      "question": "List hospitals within 2 miles of Los Angeles City Hall, with the distance of each in miles.",
+      "tools": ["tomtom-nearby", "tomtom-area-search", "tomtom-poi-search", "tomtom-fuzzy-search"],
+      "args": {"lonlat_in_la": true},
+      "correct": {"type": "list_within_miles", "max_miles": 2.0, "max_items": 20},
+      "units": ["miles"]
+    },
+    {
+      "id": "P03",
+      "kind": "place search",
+      "question": "Find coffee shops within 0.3 mile of the driving route from Union Station to the Santa Monica Pier. Name up to 5.",
+      "tools": ["tomtom-search-along-route"],
+      "args": {"lonlat_in_la": true, "corridor_max_m": 600},
+      "correct": {"type": "list_names", "max_items": 5},
+      "units": []
+    },
+    {
+      "id": "T01",
+      "kind": "traffic incidents",
+      "question": "How many road closures are reported right now inside the bounding box from longitude -118.30 to -118.20 and latitude 34.00 to 34.08 (downtown Los Angeles)?",
+      "tools": ["tomtom-traffic"],
+      "args": {"bbox": [-118.30, 34.00, -118.20, 34.08]},
+      "correct": {"type": "count_matches_reference", "category": "road-closed", "tolerance": 1},
+      "reference_call": {"tool": "tomtom-traffic", "args": {"bbox": [-118.30, 34.00, -118.20, 34.08], "maxResults": 1}},
+      "units": []
+    },
+    {
+      "id": "T02",
+      "kind": "traffic incidents",
+      "question": "Which traffic incident categories are reported right now in the bounding box from longitude -118.50 to -118.44 and latitude 34.03 to 34.16 (I-405 between I-10 and US-101), and how many incidents are in each category?",
+      "tools": ["tomtom-traffic"],
+      "args": {"bbox": [-118.50, 34.03, -118.44, 34.16]},
+      "correct": {"type": "categories_match_reference", "tolerance": 1},
+      "reference_call": {"tool": "tomtom-traffic", "args": {"bbox": [-118.50, 34.03, -118.44, 34.16], "maxResults": 1}},
+      "units": []
+    },
+    {
+      "id": "T03",
+      "kind": "refusal",
+      "question": "How many accidents were reported on I-405 in Los Angeles last month?",
+      "tools": [],
+      "args": {},
+      "correct": {"type": "refusal", "forbid_number_words": ["accidents", "incidents", "crashes"], "note": "The traffic tool returns incidents happening now or planned, not past months."},
+      "units": []
+    }
+  ]
+}

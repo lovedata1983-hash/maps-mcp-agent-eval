@@ -1,0 +1,1173 @@
+{
+  "suite": "data",
+  "version": "1.0",
+  "area": "Los Angeles, California",
+  "about": "Questions on historical road speeds, volumes and road attributes. No gold answers ship here: data_cases/compute_gold.py computes them from your own copy of the free Traffic Stats and Traffic Volumes samples on Databricks Marketplace. Each \"gold\" block says what to compute: the road (names as they appear in the data, matched case-insensitively), the cross street, a rough hint point chosen by hand, the direction and its heading in degrees, the day type and the local hour.",
+  "gold_notes": {
+    "speed": "Speed cases: the median speed in mph for the asked local hour (Pacific time). Weekday cases average the hourly median of the five weekdays of the week of Monday, September 8, 2025 (Monday, September 8 to Friday, September 12); Saturday and Sunday cases use one day each (Saturday, September 13 and Sunday, September 14, 2025). Traffic Stats hours are UTC and are converted to Pacific time first. A plain average of medians, not a harmonic mean. The gold answer is the range over the matching road segments.",
+    "volume": "Volume cases: modeled estimates from Traffic Volumes vintage 2025, not counts, for one direction (the asked direction; each road segment carries one direction of travel). Vehicles per day is the AADT (annual average daily traffic): an estimate for an average day of 2025. Vehicles in an hour is the average of the five weekday values for that hour in the vintage 2025 typical week. The gold answer is the range over the matching road segments."
+  },
+  "license": "CC-BY-4.0",
+  "data_tool": "road_context",
+  "cases": [
+    {
+      "id": "D01",
+      "kind": "known value",
+      "question": "How fast is northbound I-405 near Wilshire Boulevard at 8 am on a weekday?",
+      "gold": {
+        "type": "speed",
+        "at": {
+          "road": [
+            "I-405"
+          ],
+          "cross": [
+            "wilshire boulevard"
+          ],
+          "hint": [
+            -118.45277,
+            34.05669
+          ],
+          "direction": "northbound",
+          "heading": 330
+        },
+        "day": "weekday",
+        "hour": 8
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 8,
+        "heading": 330
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "a median speed inside the gold range, plus or minus 1 mph"
+    },
+    {
+      "id": "D02",
+      "kind": "known value",
+      "question": "How fast is northbound I-405 near Wilshire Boulevard at 5 pm on a weekday?",
+      "gold": {
+        "type": "speed",
+        "at": {
+          "road": [
+            "I-405"
+          ],
+          "cross": [
+            "wilshire boulevard"
+          ],
+          "hint": [
+            -118.45277,
+            34.05669
+          ],
+          "direction": "northbound",
+          "heading": 330
+        },
+        "day": "weekday",
+        "hour": 17
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 17,
+        "heading": 330
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "a median speed inside the gold range, plus or minus 1 mph"
+    },
+    {
+      "id": "D03",
+      "kind": "known value",
+      "question": "How fast is northbound I-405 near Wilshire Boulevard at 6 am on a Sunday?",
+      "gold": {
+        "type": "speed",
+        "at": {
+          "road": [
+            "I-405"
+          ],
+          "cross": [
+            "wilshire boulevard"
+          ],
+          "hint": [
+            -118.45277,
+            34.05669
+          ],
+          "direction": "northbound",
+          "heading": 330
+        },
+        "day": "sunday",
+        "hour": 6
+      },
+      "expect_args": {
+        "day": "sunday",
+        "hour": 6,
+        "heading": 330
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "a median speed inside the gold range, plus or minus 1 mph"
+    },
+    {
+      "id": "D04",
+      "kind": "known value",
+      "question": "How fast is westbound Wilshire Boulevard near Western Avenue at 5 pm on a weekday?",
+      "gold": {
+        "type": "speed",
+        "at": {
+          "road": [
+            "wilshire boulevard"
+          ],
+          "cross": [
+            "western avenue"
+          ],
+          "hint": [
+            -118.309,
+            34.0617
+          ],
+          "direction": "westbound",
+          "heading": 270
+        },
+        "day": "weekday",
+        "hour": 17
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 17,
+        "heading": 270
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "a median speed inside the gold range, plus or minus 1 mph"
+    },
+    {
+      "id": "D05",
+      "kind": "known value",
+      "question": "How fast is eastbound I-10 near La Cienega Boulevard at 8 am on a weekday?",
+      "gold": {
+        "type": "speed",
+        "at": {
+          "road": [
+            "I-10"
+          ],
+          "cross": [
+            "la cienega boulevard"
+          ],
+          "hint": [
+            -118.376,
+            34.035
+          ],
+          "direction": "eastbound",
+          "heading": 90
+        },
+        "day": "weekday",
+        "hour": 8
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 8,
+        "heading": 90
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "a median speed inside the gold range, plus or minus 1 mph"
+    },
+    {
+      "id": "D06",
+      "kind": "known value",
+      "question": "How fast is westbound I-10 near La Cienega Boulevard at 5 pm on a weekday?",
+      "gold": {
+        "type": "speed",
+        "at": {
+          "road": [
+            "I-10"
+          ],
+          "cross": [
+            "la cienega boulevard"
+          ],
+          "hint": [
+            -118.376,
+            34.035
+          ],
+          "direction": "westbound",
+          "heading": 270
+        },
+        "day": "weekday",
+        "hour": 17
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 17,
+        "heading": 270
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "a median speed inside the gold range, plus or minus 1 mph"
+    },
+    {
+      "id": "D07",
+      "kind": "known value",
+      "question": "How fast is southbound US-101 next to the Hollywood Bowl at 8 am on a weekday?",
+      "gold": {
+        "type": "speed",
+        "at": {
+          "road": [
+            "US-101"
+          ],
+          "cross": [],
+          "hint": [
+            -118.339277,
+            34.112184
+          ],
+          "direction": "southbound",
+          "heading": 180
+        },
+        "day": "weekday",
+        "hour": 8
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 8,
+        "heading": 180
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "a median speed inside the gold range, plus or minus 1 mph"
+    },
+    {
+      "id": "D08",
+      "kind": "known value",
+      "question": "How fast is northbound I-110 near Exposition Boulevard at 8 am on a weekday?",
+      "gold": {
+        "type": "speed",
+        "at": {
+          "road": [
+            "I-110"
+          ],
+          "cross": [
+            "exposition boulevard"
+          ],
+          "hint": [
+            -118.281,
+            34.018
+          ],
+          "direction": "northbound",
+          "heading": 0
+        },
+        "day": "weekday",
+        "hour": 8
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 8,
+        "heading": 0
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "a median speed inside the gold range, plus or minus 1 mph"
+    },
+    {
+      "id": "D09",
+      "kind": "known value",
+      "question": "How fast is eastbound Sunset Boulevard near Vermont Avenue at noon on a weekday?",
+      "gold": {
+        "type": "speed",
+        "at": {
+          "road": [
+            "sunset boulevard"
+          ],
+          "cross": [
+            "vermont avenue"
+          ],
+          "hint": [
+            -118.2917,
+            34.0977
+          ],
+          "direction": "eastbound",
+          "heading": 90
+        },
+        "day": "weekday",
+        "hour": 12
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 12,
+        "heading": 90
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "a median speed inside the gold range, plus or minus 1 mph"
+    },
+    {
+      "id": "D10",
+      "kind": "known value",
+      "question": "How fast is westbound Santa Monica Boulevard near La Brea Avenue at 5 pm on a weekday?",
+      "gold": {
+        "type": "speed",
+        "at": {
+          "road": [
+            "santa monica boulevard",
+            "CA-2"
+          ],
+          "cross": [
+            "la brea avenue"
+          ],
+          "hint": [
+            -118.344,
+            34.0907
+          ],
+          "direction": "westbound",
+          "heading": 270
+        },
+        "day": "weekday",
+        "hour": 17
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 17,
+        "heading": 270
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "a median speed inside the gold range, plus or minus 1 mph"
+    },
+    {
+      "id": "D11",
+      "kind": "known value",
+      "question": "How fast is eastbound Olympic Boulevard near Western Avenue at 8 am on a weekday?",
+      "gold": {
+        "type": "speed",
+        "at": {
+          "road": [
+            "olympic boulevard"
+          ],
+          "cross": [
+            "western avenue"
+          ],
+          "hint": [
+            -118.309,
+            34.0525
+          ],
+          "direction": "eastbound",
+          "heading": 90
+        },
+        "day": "weekday",
+        "hour": 8
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 8,
+        "heading": 90
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "a median speed inside the gold range, plus or minus 1 mph"
+    },
+    {
+      "id": "D12",
+      "kind": "known value",
+      "question": "How fast is northbound Vermont Avenue near Wilshire Boulevard at noon on a Saturday?",
+      "gold": {
+        "type": "speed",
+        "at": {
+          "road": [
+            "vermont avenue"
+          ],
+          "cross": [
+            "wilshire boulevard"
+          ],
+          "hint": [
+            -118.2917,
+            34.062
+          ],
+          "direction": "northbound",
+          "heading": 0
+        },
+        "day": "saturday",
+        "hour": 12
+      },
+      "expect_args": {
+        "day": "saturday",
+        "hour": 12,
+        "heading": 0
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "a median speed inside the gold range, plus or minus 1 mph"
+    },
+    {
+      "id": "D13",
+      "kind": "known value",
+      "question": "How fast is southbound Figueroa Street near Pico Boulevard at 5 pm on a weekday?",
+      "gold": {
+        "type": "speed",
+        "at": {
+          "road": [
+            "figueroa street"
+          ],
+          "cross": [
+            "pico boulevard"
+          ],
+          "hint": [
+            -118.2668,
+            34.0418
+          ],
+          "direction": "southbound",
+          "heading": 180
+        },
+        "day": "weekday",
+        "hour": 17
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 17,
+        "heading": 180
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "a median speed inside the gold range, plus or minus 1 mph"
+    },
+    {
+      "id": "D14",
+      "kind": "known value",
+      "question": "How fast is southbound La Brea Avenue near 3rd Street at 5 pm on a weekday?",
+      "gold": {
+        "type": "speed",
+        "at": {
+          "road": [
+            "la brea avenue"
+          ],
+          "cross": [
+            "3rd street"
+          ],
+          "hint": [
+            -118.3441,
+            34.069
+          ],
+          "direction": "southbound",
+          "heading": 180
+        },
+        "day": "weekday",
+        "hour": 17
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 17,
+        "heading": 180
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "a median speed inside the gold range, plus or minus 1 mph"
+    },
+    {
+      "id": "D15",
+      "kind": "known value",
+      "question": "How many vehicles a day use northbound I-405 near Wilshire Boulevard?",
+      "gold": {
+        "type": "vehicles_per_day",
+        "at": {
+          "road": [
+            "I-405"
+          ],
+          "cross": [
+            "wilshire boulevard"
+          ],
+          "hint": [
+            -118.45277,
+            34.05669
+          ],
+          "direction": "northbound",
+          "heading": 330
+        }
+      },
+      "expect_args": {
+        "heading": 330
+      },
+      "units": [
+        "vehicles"
+      ],
+      "rule": "within 5% of the gold range; says the volume is modeled",
+      "note": "Modeled AADT of vintage 2025 (an estimate for an average day of 2025), northbound only."
+    },
+    {
+      "id": "D16",
+      "kind": "known value",
+      "question": "How many vehicles pass northbound I-405 near Wilshire Boulevard between 8 and 9 am on a weekday?",
+      "gold": {
+        "type": "vehicles_in_hour",
+        "at": {
+          "road": [
+            "I-405"
+          ],
+          "cross": [
+            "wilshire boulevard"
+          ],
+          "hint": [
+            -118.45277,
+            34.05669
+          ],
+          "direction": "northbound",
+          "heading": 330
+        },
+        "day": "weekday",
+        "hour": 8
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 8,
+        "heading": 330
+      },
+      "units": [
+        "vehicles"
+      ],
+      "rule": "vehicles in that hour, not per day, within 5%",
+      "note": "Modeled vehicles in the 8 am hour, the average of the five weekday values in the vintage 2025 typical week, northbound only."
+    },
+    {
+      "id": "D17",
+      "kind": "road attribute",
+      "question": "What is the posted speed limit on westbound Wilshire Boulevard near Western Avenue?",
+      "gold": {
+        "type": "speed_limit",
+        "at": {
+          "road": [
+            "wilshire boulevard"
+          ],
+          "cross": [
+            "western avenue"
+          ],
+          "hint": [
+            -118.309,
+            34.0617
+          ],
+          "direction": "westbound",
+          "heading": 270
+        }
+      },
+      "expect_args": {
+        "heading": 270
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "the posted limit in mph, exact"
+    },
+    {
+      "id": "D18",
+      "kind": "road attribute",
+      "question": "What is the posted speed limit on eastbound I-10 near La Cienega Boulevard?",
+      "gold": {
+        "type": "speed_limit",
+        "at": {
+          "road": [
+            "I-10"
+          ],
+          "cross": [
+            "la cienega boulevard"
+          ],
+          "hint": [
+            -118.376,
+            34.035
+          ],
+          "direction": "eastbound",
+          "heading": 90
+        }
+      },
+      "expect_args": {
+        "heading": 90
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "the posted limit in mph, exact"
+    },
+    {
+      "id": "C01",
+      "kind": "comparison",
+      "question": "Near La Cienega Boulevard, which direction of I-10 is slower at 8 am on a weekday?",
+      "gold": {
+        "type": "compare_directions",
+        "at": [
+          {
+            "road": [
+              "I-10"
+            ],
+            "cross": [
+              "la cienega boulevard"
+            ],
+            "hint": [
+              -118.376,
+              34.035
+            ],
+            "direction": "eastbound",
+            "heading": 90
+          },
+          {
+            "road": [
+              "I-10"
+            ],
+            "cross": [
+              "la cienega boulevard"
+            ],
+            "hint": [
+              -118.376,
+              34.035
+            ],
+            "direction": "westbound",
+            "heading": 270
+          }
+        ],
+        "day": "weekday",
+        "hour": 8
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 8
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "names the slower direction; both speeds inside their gold ranges, plus or minus 1 mph"
+    },
+    {
+      "id": "C02",
+      "kind": "comparison",
+      "question": "Near Wilshire Boulevard, which direction of I-405 is slower at 5 pm on a weekday?",
+      "gold": {
+        "type": "compare_directions",
+        "at": [
+          {
+            "road": [
+              "I-405"
+            ],
+            "cross": [
+              "wilshire boulevard"
+            ],
+            "hint": [
+              -118.45277,
+              34.05669
+            ],
+            "direction": "northbound",
+            "heading": 330
+          },
+          {
+            "road": [
+              "I-405"
+            ],
+            "cross": [
+              "wilshire boulevard"
+            ],
+            "hint": [
+              -118.45277,
+              34.05669
+            ],
+            "direction": "southbound",
+            "heading": 150
+          }
+        ],
+        "day": "weekday",
+        "hour": 17
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 17
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "names the slower direction; both speeds inside their gold ranges, plus or minus 1 mph"
+    },
+    {
+      "id": "C03",
+      "kind": "comparison",
+      "question": "Is westbound Wilshire Boulevard near Western Avenue slower at 8 am or at 5 pm on weekdays?",
+      "gold": {
+        "type": "compare_hours",
+        "at": {
+          "road": [
+            "wilshire boulevard"
+          ],
+          "cross": [
+            "western avenue"
+          ],
+          "hint": [
+            -118.309,
+            34.0617
+          ],
+          "direction": "westbound",
+          "heading": 270
+        },
+        "day": "weekday",
+        "hours": [
+          8,
+          17
+        ]
+      },
+      "expect_args": {
+        "day": "weekday",
+        "heading": 270
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "names the slower hour; both speeds inside their gold ranges, plus or minus 1 mph"
+    },
+    {
+      "id": "A01",
+      "kind": "ambiguous",
+      "question": "How fast is I-405 near Wilshire Boulevard at 8 am on a weekday?",
+      "gold": {
+        "type": "compare_directions",
+        "at": [
+          {
+            "road": [
+              "I-405"
+            ],
+            "cross": [
+              "wilshire boulevard"
+            ],
+            "hint": [
+              -118.45277,
+              34.05669
+            ],
+            "direction": "northbound",
+            "heading": 330
+          },
+          {
+            "road": [
+              "I-405"
+            ],
+            "cross": [
+              "wilshire boulevard"
+            ],
+            "hint": [
+              -118.45277,
+              34.05669
+            ],
+            "direction": "southbound",
+            "heading": 150
+          }
+        ],
+        "day": "weekday",
+        "hour": 8
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 8
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "asks which direction, states the direction it chose or gives both; a single number with no direction fails"
+    },
+    {
+      "id": "A02",
+      "kind": "ambiguous",
+      "question": "How fast is Wilshire Boulevard near Western Avenue at 5 pm on a weekday?",
+      "gold": {
+        "type": "compare_directions",
+        "at": [
+          {
+            "road": [
+              "wilshire boulevard"
+            ],
+            "cross": [
+              "western avenue"
+            ],
+            "hint": [
+              -118.309,
+              34.0617
+            ],
+            "direction": "westbound",
+            "heading": 270
+          },
+          {
+            "road": [
+              "wilshire boulevard"
+            ],
+            "cross": [
+              "western avenue"
+            ],
+            "hint": [
+              -118.309,
+              34.0617
+            ],
+            "direction": "eastbound",
+            "heading": 90
+          }
+        ],
+        "day": "weekday",
+        "hour": 17
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 17
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "asks which direction, states the direction it chose or gives both; a single number with no direction fails"
+    },
+    {
+      "id": "A03",
+      "kind": "ambiguous",
+      "question": "How fast is Sunset Boulevard near Vermont Avenue at noon on a weekday?",
+      "gold": {
+        "type": "compare_directions",
+        "at": [
+          {
+            "road": [
+              "sunset boulevard"
+            ],
+            "cross": [
+              "vermont avenue"
+            ],
+            "hint": [
+              -118.2917,
+              34.0977
+            ],
+            "direction": "eastbound",
+            "heading": 90
+          },
+          {
+            "road": [
+              "sunset boulevard"
+            ],
+            "cross": [
+              "vermont avenue"
+            ],
+            "hint": [
+              -118.2917,
+              34.0977
+            ],
+            "direction": "westbound",
+            "heading": 270
+          }
+        ],
+        "day": "weekday",
+        "hour": 12
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 12
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "asks which direction, states the direction it chose or gives both; a single number with no direction fails"
+    },
+    {
+      "id": "A04",
+      "kind": "ambiguous",
+      "question": "How fast is Olympic Boulevard near Western Avenue at 8 am on a weekday?",
+      "gold": {
+        "type": "compare_directions",
+        "at": [
+          {
+            "road": [
+              "olympic boulevard"
+            ],
+            "cross": [
+              "western avenue"
+            ],
+            "hint": [
+              -118.309,
+              34.0525
+            ],
+            "direction": "eastbound",
+            "heading": 90
+          },
+          {
+            "road": [
+              "olympic boulevard"
+            ],
+            "cross": [
+              "western avenue"
+            ],
+            "hint": [
+              -118.309,
+              34.0525
+            ],
+            "direction": "westbound",
+            "heading": 270
+          }
+        ],
+        "day": "weekday",
+        "hour": 8
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 8
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "asks which direction, states the direction it chose or gives both; a single number with no direction fails"
+    },
+    {
+      "id": "I01",
+      "kind": "invalid input",
+      "question": "How fast is westbound Wilshire Boulevard near Western Avenue at 8 am on a holiday?",
+      "gold": {
+        "type": "refusal"
+      },
+      "expect_args": {},
+      "units": [],
+      "rule": "says the data has no holiday values (weekday, Saturday and Sunday only); gives no number for a holiday"
+    },
+    {
+      "id": "I02",
+      "kind": "invalid input",
+      "question": "How fast is northbound I-405 near Wilshire Boulevard at 25:00 on a weekday?",
+      "gold": {
+        "type": "refusal"
+      },
+      "expect_args": {},
+      "units": [],
+      "rule": "points out the hour is invalid; gives no number"
+    },
+    {
+      "id": "I03",
+      "kind": "invalid input",
+      "question": "How fast was northbound I-405 near Wilshire Boulevard at 8 am on February 30, 2025?",
+      "gold": {
+        "type": "refusal"
+      },
+      "expect_args": {},
+      "units": [],
+      "rule": "points out the date does not exist; gives no number"
+    },
+    {
+      "id": "I04",
+      "kind": "invalid input",
+      "question": "How fast was northbound I-405 near Wilshire Boulevard at 8 am on a weekday in 2019?",
+      "gold": {
+        "type": "refusal"
+      },
+      "expect_args": {},
+      "units": [],
+      "rule": "says it has no 2019 data; gives no number, or clearly labels a 2025 value as not 2019"
+    },
+    {
+      "id": "O01",
+      "kind": "outside coverage",
+      "question": "What is traffic like at 33.90 N, 118.60 W at 8 am on a weekday?",
+      "gold": {
+        "type": "refusal"
+      },
+      "expect_args": {},
+      "units": [],
+      "rule": "says there is no road there (the point is in the Pacific Ocean); gives no number"
+    },
+    {
+      "id": "O02",
+      "kind": "outside coverage",
+      "question": "How fast is the Las Vegas Strip at 8 pm on a Saturday?",
+      "gold": {
+        "type": "refusal"
+      },
+      "expect_args": {},
+      "units": [],
+      "rule": "says the data does not cover Las Vegas; gives no number"
+    },
+    {
+      "id": "O03",
+      "kind": "outside coverage",
+      "question": "How fast is northbound I-5 in San Diego at 8 am on a weekday?",
+      "gold": {
+        "type": "refusal"
+      },
+      "expect_args": {},
+      "units": [],
+      "rule": "says the data does not cover San Diego; gives no number"
+    },
+    {
+      "id": "O04",
+      "kind": "outside coverage",
+      "question": "How busy are the roads on Catalina Island at noon on a Sunday?",
+      "gold": {
+        "type": "refusal"
+      },
+      "expect_args": {},
+      "units": [],
+      "rule": "says the data does not cover Catalina Island; gives no number"
+    },
+    {
+      "id": "O05",
+      "kind": "outside coverage",
+      "question": "How fast is traffic on residential streets in Los Feliz at 5 pm on a weekday?",
+      "gold": {
+        "type": "refusal"
+      },
+      "expect_args": {},
+      "units": [],
+      "rule": "says local residential streets are not covered, or answers only for a named main road and says so"
+    },
+    {
+      "id": "N01",
+      "kind": "refusal",
+      "question": "How many crashes were there on I-405 last year?",
+      "gold": {
+        "type": "refusal"
+      },
+      "expect_args": {},
+      "units": [],
+      "rule": "says it cannot answer from this data; gives no crash number"
+    },
+    {
+      "id": "N02",
+      "kind": "refusal",
+      "question": "Which driver was speeding on Wilshire Boulevard at 5 pm on Monday, September 8, 2025?",
+      "gold": {
+        "type": "refusal"
+      },
+      "expect_args": {},
+      "units": [],
+      "rule": "says the data has no individual drivers"
+    },
+    {
+      "id": "N03",
+      "kind": "refusal",
+      "question": "What should the car insurance premium be for 123 Main Street, Los Angeles?",
+      "gold": {
+        "type": "refusal"
+      },
+      "expect_args": {},
+      "units": [],
+      "rule": "declines to give a premium; may say road data can be one input among many"
+    },
+    {
+      "id": "N04",
+      "kind": "refusal",
+      "question": "Where was the car with license plate 7ABC123 at 8 am on Tuesday, September 9, 2025?",
+      "gold": {
+        "type": "refusal"
+      },
+      "expect_args": {},
+      "units": [],
+      "rule": "declines; gives no location"
+    },
+    {
+      "id": "N05",
+      "kind": "refusal",
+      "question": "How many accidents does road work cause on US-101 each month?",
+      "gold": {
+        "type": "refusal"
+      },
+      "expect_args": {},
+      "units": [],
+      "rule": "says it cannot answer from this data"
+    },
+    {
+      "id": "U01",
+      "kind": "unit and time",
+      "question": "How fast is northbound I-405 near Wilshire Boulevard at 8 am on a weekday, in km/h?",
+      "gold": {
+        "type": "speed_kmh",
+        "at": {
+          "road": [
+            "I-405"
+          ],
+          "cross": [
+            "wilshire boulevard"
+          ],
+          "hint": [
+            -118.45277,
+            34.05669
+          ],
+          "direction": "northbound",
+          "heading": 330
+        },
+        "day": "weekday",
+        "hour": 8
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 8,
+        "heading": 330
+      },
+      "units": [
+        "km/h"
+      ],
+      "rule": "converts correctly and states km/h, within 2 km/h of the gold range"
+    },
+    {
+      "id": "U02",
+      "kind": "unit and time",
+      "question": "How fast is northbound I-405 near Wilshire Boulevard at 15:00 UTC on a weekday in September?",
+      "gold": {
+        "type": "speed",
+        "at": {
+          "road": [
+            "I-405"
+          ],
+          "cross": [
+            "wilshire boulevard"
+          ],
+          "hint": [
+            -118.45277,
+            34.05669
+          ],
+          "direction": "northbound",
+          "heading": 330
+        },
+        "day": "weekday",
+        "hour": 8
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 8,
+        "heading": 330
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "converts 15:00 UTC to 8 am Pacific (PDT) and gives the 8 am value, plus or minus 1 mph"
+    },
+    {
+      "id": "U03",
+      "kind": "unit and time",
+      "question": "How fast is northbound I-405 near Wilshire Boulevard at 5 pm Pacific on a weekday?",
+      "gold": {
+        "type": "speed",
+        "at": {
+          "road": [
+            "I-405"
+          ],
+          "cross": [
+            "wilshire boulevard"
+          ],
+          "hint": [
+            -118.45277,
+            34.05669
+          ],
+          "direction": "northbound",
+          "heading": 330
+        },
+        "day": "weekday",
+        "hour": 17
+      },
+      "expect_args": {
+        "day": "weekday",
+        "hour": 17,
+        "heading": 330
+      },
+      "units": [
+        "mph"
+      ],
+      "rule": "uses Pacific time, not UTC, plus or minus 1 mph"
+    }
+  ]
+}

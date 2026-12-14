@@ -1,0 +1,4 @@
+# Tested on 2026-12-13 with Python 3.12. Same pins as the plain-mcp template.
+mcp==2.3.0
+openai==3.68.0
+python-dotenv>=1.0
