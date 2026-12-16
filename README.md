@@ -114,7 +114,7 @@ Every run on the three refusal cases said the tools cannot answer. Five of those
 
 ## Run it on your own agent
 
-You need Python 3.10 or later, a key for the maps MCP server you test (for the TomTom MCP Server, a free key; the [TomTom MCP Server docs](https://docs.tomtom.com/tomtom-maps-mcp/documentation/overview) show how to get one) and a key for any OpenAI-compatible endpoint that supports tool calling (the default is Hugging Face Inference Providers).
+You need Python 3.10 or later, a key for the maps MCP server you test (for the TomTom MCP Server, a free key; the [TomTom MCP Server docs](https://docs.tomtom.com/tomtom-maps-mcp/documentation/overview?utm_source=github&utm_medium=referral&utm_content=maps-mcp-agent-eval) show how to get one) and a key for any OpenAI-compatible endpoint that supports tool calling (the default is Hugging Face Inference Providers).
 
 You can also use the TomTom MCP Server in Claude without any setup: it is listed in Claude's connector directory as [TomTom Maps](https://claude.com/marketplace/connectors/tomtom-maps). The eval connects to the same hosted server, `https://mcp.tomtom.com/maps`.
 
