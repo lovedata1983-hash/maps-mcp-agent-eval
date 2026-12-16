@@ -6,6 +6,14 @@
 
 The repo stores no answers from a map provider. Live cases are scored against public OpenStreetMap references and against reference calls made at test time. Data cases ship as questions plus a script that computes the gold answers (the expected answers each run is scored against) from your own copy of free traffic data samples.
 
+## Who is this for?
+
+Developers and AI engineers who have to choose a model or a maps MCP server for an agent. Use it to:
+
+- Test your own agent on 65 fixed cases
+- Compare two models or two servers on the same questions
+- See which mistakes agents make with routes, units and missing data
+
 ## How do I compare MCP servers for location data?
 
 Fix the questions, the model and the agent loop. Change only the MCP server. Then score each run on the same checks.
@@ -171,6 +179,12 @@ We computed the gold answers this way on December 13, 2026: all 42 cases resolve
 - Case P03 now asks for coffee shops within 0.3 mile of the route. The run of December 13, 2026 asked for the same corridor in meters; the scorer's limit is unchanged.
 - Results are for two models, one agent loop and one system prompt. Your agent can do better or worse.
 
-### License
+## Documentation and related resources
+
+- [TomTom Maps MCP server documentation](https://docs.tomtom.com/tomtom-maps-mcp/documentation/overview?utm_source=github&utm_medium=referral&utm_content=maps-mcp-agent-eval)
+- [Model Context Protocol documentation](https://modelcontextprotocol.io/docs/getting-started/intro)
+- [maps-mcp-agent-templates: starter agents with maps tools](https://github.com/lovedata1983-hash/maps-mcp-agent-templates)
+
+## License
 
 Code is Apache-2.0. The case files are CC-BY-4.0. The reference values are derived from OpenStreetMap, (c) OpenStreetMap contributors, ODbL 1.0. See [LICENSE](LICENSE) and [DATA_LICENSE.md](DATA_LICENSE.md).
